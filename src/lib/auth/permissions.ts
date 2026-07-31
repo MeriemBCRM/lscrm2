@@ -14,6 +14,7 @@ export type Role = "SUPER_ADMIN" | "SCHOOL_ADMIN" | "TEACHER" | "STUDENT" | "PAR
 
 export type Permission =
   | "schools:view"
+  | "schools:edit"
   | "schools:manage"
   | "students:view"
   | "students:create"
@@ -41,6 +42,8 @@ export type Permission =
 
 const PERMISSIONS: Record<Exclude<Role, "SUPER_ADMIN">, Permission[]> = {
   SCHOOL_ADMIN: [
+    "schools:view",
+    "schools:edit",
     "students:view",
     "students:create",
     "students:edit",
@@ -62,6 +65,7 @@ const PERMISSIONS: Record<Exclude<Role, "SUPER_ADMIN">, Permission[]> = {
     "sessions:edit",
     "sessions:delete",
     "attendance:view",
+    "attendance:mark",
   ],
   TEACHER: [
     "students:view",
@@ -73,8 +77,20 @@ const PERMISSIONS: Record<Exclude<Role, "SUPER_ADMIN">, Permission[]> = {
     "attendance:view",
     "attendance:mark",
   ],
-  STUDENT: ["courses:view", "sessions:view", "attendance:view"],
-  PARENT: ["students:view", "courses:view", "sessions:view", "attendance:view"],
+  STUDENT: [
+    "students:view",
+    "courses:view",
+    "enrollments:view",
+    "sessions:view",
+    "attendance:view",
+  ],
+  PARENT: [
+    "students:view",
+    "courses:view",
+    "enrollments:view",
+    "sessions:view",
+    "attendance:view",
+  ],
 };
 
 /** SUPER_ADMIN short-circuits to true everywhere except platform-only permissions, which are exclusively theirs. */
